@@ -1,8 +1,16 @@
+import os
+import sys
 import requests
 import pandas as pd
 import time
 
-API_KEY = "fd1ccf0289a94abdac6d8189c2853abe"
+API_KEY = os.environ.get("RAWG_API_KEY")
+if not API_KEY:
+    print(
+        "Erreur : la variable d'environnement RAWG_API_KEY est absente. "
+        "Consultez la section Configuration du README."
+    )
+    sys.exit(1)
 BASE_URL = "https://api.rawg.io/api/games"
 
 def fetch_games(api_key, page=1, page_size=20):
